@@ -99,7 +99,7 @@ const requiredCompetencies = [
   "GPU/CUDA/Vulkan Inference",
   "CI/CD &amp; Deterministic Builds",
   "QA/UIA Verification",
-  "Security &amp; Zero-Leak Governance"
+  "Application Security &amp; Audit Controls"
 ];
 for (const comp of requiredCompetencies) {
   assert.ok(html.includes(comp), `Missing required competency card: ${comp}`);

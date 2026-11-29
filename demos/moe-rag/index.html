@@ -32,6 +32,13 @@
     th { font-family:ui-monospace,monospace; font-size:0.74rem; text-transform:uppercase; color:var(--muted); }
     .badge { display:inline-block; padding:0.15rem 0.45rem; border-radius:4px; font-family:ui-monospace,monospace; font-size:0.72rem; background:var(--forest-soft); color:var(--forest); font-weight:700; }
     .stat-row { display:flex; justify-content:space-between; flex-wrap:wrap; gap:0.5rem; margin-bottom:0.6rem; font-family:ui-monospace,monospace; font-size:0.8rem; color:var(--muted); }
+
+    body { padding-bottom: env(safe-area-inset-bottom, 1.25rem); }
+    @media (max-width: 640px) {
+      main, .wrap, .container { padding-bottom: calc(4.75rem + env(safe-area-inset-bottom, 1.5rem)) !important; }
+      table { display: block; width: 100%; overflow-x: auto; -webkit-overflow-scrolling: touch; }
+      th { white-space: nowrap; }
+    }
   </style>
   <meta property="og:type" content="website" />
   <meta property="og:title" content="Sparse Top-2 MoE &amp; Bitset Hybrid RRF Workbench | Nahian Akhtar" />

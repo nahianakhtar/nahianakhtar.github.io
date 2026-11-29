@@ -30,6 +30,13 @@
     .sim-bits { display:grid; grid-template-columns:repeat(16, 1fr); gap:2px; margin-top:0.55rem; }
     .sbit { height:12px; border-radius:2px; background:#E4E4E7; }
     .sbit.on { background:var(--crimson); }
+
+    body { padding-bottom: env(safe-area-inset-bottom, 1.25rem); }
+    @media (max-width: 640px) {
+      main, .wrap, .container { padding-bottom: calc(4.75rem + env(safe-area-inset-bottom, 1.5rem)) !important; }
+      table { display: block; width: 100%; overflow-x: auto; -webkit-overflow-scrolling: touch; }
+      th { white-space: nowrap; }
+    }
   </style>
   <meta property="og:type" content="website" />
   <meta property="og:title" content="Aho-Corasick Guardrail Automaton &amp; 120-Case Eval | Nahian Akhtar" />

@@ -22,6 +22,13 @@
     .card p { margin: 0; color: var(--muted); font-size: 0.9rem; }
     .swatch { height: 6px; border-radius: 999px; margin-bottom: 0.35rem; }
     .cta { display: inline-block; font-family: ui-monospace, monospace; font-size: 0.82rem; font-weight: 600; text-decoration: none; padding: 0.5rem 0.85rem; border-radius: 6px; color: #FFFFFF; align-self: flex-start; }
+
+    body { padding-bottom: env(safe-area-inset-bottom, 1.25rem); }
+    @media (max-width: 640px) {
+      main, .wrap, .container { padding-bottom: calc(4.75rem + env(safe-area-inset-bottom, 1.5rem)) !important; }
+      table { display: block; width: 100%; overflow-x: auto; -webkit-overflow-scrolling: touch; }
+      th { white-space: nowrap; }
+    }
   </style>
 </head>
 <body>

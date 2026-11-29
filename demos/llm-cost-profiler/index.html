@@ -55,6 +55,13 @@
     .err { color:var(--red); font-size:0.76rem; margin-top:0.6rem; min-height:1em; }
     .cli { margin-top:1.1rem; }
     pre { background:#141619; border:1px solid var(--line); border-radius:4px; padding:0.7rem; font-size:0.74rem; overflow-x:auto; margin:0.4rem 0 0; }
+
+    body { padding-bottom: env(safe-area-inset-bottom, 1.25rem); }
+    @media (max-width: 640px) {
+      main, .wrap, .container { padding-bottom: calc(4.75rem + env(safe-area-inset-bottom, 1.5rem)) !important; }
+      table { display: block; width: 100%; overflow-x: auto; -webkit-overflow-scrolling: touch; }
+      th { white-space: nowrap; }
+    }
   </style>
   <meta property="og:type" content="website" />
   <meta property="og:title" content="LLM Cost and Latency Profiler" />

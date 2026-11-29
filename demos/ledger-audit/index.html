@@ -33,6 +33,13 @@
     .status-pill { display:inline-block; padding:0.2rem 0.55rem; border-radius:4px; font-family:ui-monospace,monospace; font-size:0.76rem; font-weight:700; }
     .ok { background:#D8F3DC; color:#0F291E; }
     .fail { background:#FCE8E6; color:#9B1C1C; }
+
+    body { padding-bottom: env(safe-area-inset-bottom, 1.25rem); }
+    @media (max-width: 640px) {
+      main, .wrap, .container { padding-bottom: calc(4.75rem + env(safe-area-inset-bottom, 1.5rem)) !important; }
+      table { display: block; width: 100%; overflow-x: auto; -webkit-overflow-scrolling: touch; }
+      th { white-space: nowrap; }
+    }
   </style>
   <meta property="og:type" content="website" />
   <meta property="og:title" content="128-Bit Micro-Dollar Ledger &amp; Merkle Proof Workbench | Nahian Akhtar" />

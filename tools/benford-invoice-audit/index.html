@@ -22,7 +22,7 @@
     :root { --bg:#FAF8F4; --surface:#FFFFFF; --ink:#111315; --muted:#4B5563; --accent:#1D3557; --ok:#166534; --bad:#B91C1C; --rule:rgba(17,19,21,0.14); }
     * { box-sizing:border-box; }
     body { margin:0; background:var(--bg); color:var(--ink); font-family:Inter,system-ui,-apple-system,sans-serif; line-height:1.55; overflow-x:clip; }
-    .wrap { max-width:980px; margin:0 auto; padding:1.75rem 1.25rem 3.5rem; }
+    .wrap { max-width:980px; margin:0 auto; padding:1.75rem 1.15rem calc(5.25rem + env(safe-area-inset-bottom, 1.5rem)); }
     .top { display:flex; justify-content:space-between; align-items:flex-end; flex-wrap:wrap; gap:0.85rem; border-bottom:2px solid var(--ink); padding-bottom:0.9rem; margin-bottom:1.5rem; }
     .nav { display:flex; gap:0.45rem; flex-wrap:wrap; }
     .nav a { font-family:ui-monospace,monospace; font-size:0.78rem; padding:0.32rem 0.68rem; border:1px solid var(--rule); border-radius:4px; background:var(--surface); color:var(--ink); text-decoration:none; }
@@ -40,9 +40,11 @@
     .kpi { min-width:0; border:1px solid var(--rule); border-radius:5px; padding:0.6rem 0.7rem; background:#FDFCFA; }
     .kpi .lbl { display:block; font-size:0.7rem; color:var(--muted); text-transform:uppercase; font-family:ui-monospace,monospace; }
     .kpi .val { display:block; font-size:1.12rem; font-weight:700; font-family:ui-monospace,monospace; font-variant-numeric:tabular-nums; margin-top:0.15rem; }
+    .table-wrap { width:100%; overflow-x:auto; -webkit-overflow-scrolling:touch; }
     table { width:100%; border-collapse:collapse; font-size:0.83rem; font-variant-numeric:tabular-nums; }
-    th, td { padding:0.42rem 0.38rem; border-bottom:1px solid var(--rule); text-align:left; }
-    th { font-family:ui-monospace,monospace; font-size:0.72rem; color:var(--muted); text-transform:uppercase; }
+    th, td { padding:0.42rem 0.34rem; border-bottom:1px solid var(--rule); text-align:left; white-space:nowrap; }
+    th { font-family:ui-monospace,monospace; font-size:0.71rem; color:var(--muted); text-transform:uppercase; }
+    @media (max-width:480px) { .panel { padding:0.95rem; } th, td { padding:0.38rem 0.24rem; font-size:0.78rem; } th { font-size:0.66rem; } .bar-wrap { min-width:52px; max-width:96px; } }
     .bar-wrap { width:100%; max-width:160px; height:10px; background:#E5E7EB; border-radius:3px; overflow:hidden; position:relative; }
     .bar-obs { height:100%; background:var(--accent); }
     .verdict { margin-bottom:0.85rem; padding:0.65rem 0.8rem; border-radius:5px; font-weight:600; font-size:0.86rem; }
@@ -79,7 +81,7 @@
       <section class="panel" aria-label="Invoice Amounts Input">
         <h2>1. Paste Invoice Totals (Zero Upload)</h2>
         <div class="btns" role="group" aria-label="Sample Datasets">
-          <button type="button" data-sample="clean">Natural Vendor Ledger (120)</button>
+          <button type="button" data-sample="clean">Natural Vendor Ledger (240)</button>
           <button type="button" data-sample="fraud">Threshold Split Anomaly (8/9 Spike)</button>
           <button type="button" data-sample="round">Duplicate Round Invoices</button>
         </div>
@@ -94,12 +96,12 @@
         <h2>2. Conformity &amp; Anomaly Diagnostics</h2>
         <div id="verdict-box" class="verdict ok" aria-live="polite">Ready</div>
         <div class="kpis" id="kpi-box"></div>
-        <table aria-label="Benford Leading Digit Table">
+        <div class="table-wrap"><table aria-label="Benford Leading Digit Table">
           <thead>
-            <tr><th>Digit</th><th>Obs</th><th>Obs %</th><th>Exp %</th><th>Distribution</th><th>Z Stat</th></tr>
+            <tr><th>Digit</th><th>Obs</th><th>Obs %</th><th>Exp %</th><th>Distribution</th><th>Z-Stat</th></tr>
           </thead>
           <tbody id="digit-tbody"></tbody>
-        </table>
+        </table></div>
         <div class="meta" id="audit-meta">Ready</div>
       </section>
     </div>
@@ -109,7 +111,7 @@
         <span class="kicker">Automated Batch Auditing</span>
         <strong>Run SQLite Merkle chains and Benford anomaly checks in Python CI or REST workflows.</strong>
       </div>
-      <a href="https://github.com/sponsors/nahianakhtar" target="_blank" rel="noopener noreferrer">GitHub Sponsors</a>
+      <a href="https://github.com/nahianakhtar/invoice-audit-mcp-saas" target="_blank" rel="noopener noreferrer">Inspect Audit Repo</a>
     </aside>
   </main>
 
@@ -120,8 +122,10 @@
 
       function makeCleanSample() {
         const vals = [];
-        for (let i = 1; i <= 120; i += 1) {
-          const v = Math.pow(10, 1.3 + ((i * 0.6180339887) % 2.4));
+        const phi = 0.6180339887498949;
+        for (let i = 1; i <= 240; i += 1) {
+          const u = (i * phi) % 1.0;
+          const v = Math.pow(10, 1.0 + u * 3.0) + (i * 0.003);
           vals.push(v.toFixed(2));
         }
         return vals.join("\n");
@@ -178,23 +182,47 @@
           if (expC > 0) chi2 += ((obs - expC) ** 2) / expC;
           madSum += Math.abs(obsP - expP);
           const denom = n > 0 ? Math.sqrt((expP * (1 - expP)) / n) : 1;
-          const z = n > 0 ? Math.abs(obsP - expP) / denom : 0;
+          const diff = Math.abs(obsP - expP);
+          const corr = n > 0 ? Math.max(0, diff - 1 / (2 * n)) : 0;
+          const z = n > 0 ? corr / denom : 0;
           const barW = Math.min(100, (obsP * 100) * 2.2);
           rowsHtml.push(
-            `<tr><td><strong>${d}</strong></td><td>${obs}</td><td>${(obsP * 100).toFixed(1)}%</td><td>${(expP * 100).toFixed(1)}%</td><td><div class="bar-wrap"><div class="bar-obs" style="width:${barW.toFixed(1)}%"></div></div></td><td>${z.toFixed(2)}${z > 2.58 ? " *" : ""}</td></tr>`
+            `<tr><td><strong>${d}</strong></td><td>${obs}</td><td>${(obsP * 100).toFixed(1)}%</td><td>${(expP * 100).toFixed(1)}%</td><td><div class="bar-wrap"><div class="bar-obs" style="width:${barW.toFixed(1)}%"></div></div></td><td>${z.toFixed(2)}${z > 1.96 ? " *" : ""}</td></tr>`
           );
         }
 
         const mad = madSum / 9;
-        let band = "Close Conformity", cls = "ok";
-        if (n < 30) { band = "Small Sample (Use N >= 50)"; cls = "warn"; }
-        else if (mad > 0.015 || chi2 > 20.09) { band = "Nonconformity Anomaly Flag"; cls = "bad"; }
-        else if (mad > 0.012 || chi2 > 15.507) { band = "Marginal Conformity Review"; cls = "warn"; }
-        else if (mad > 0.006) { band = "Acceptable Conformity"; cls = "ok"; }
+        const dupRatio = n > 0 ? dupCount / n : 0;
+        let band = "Close Conformity", cls = "ok", detail = "";
+        if (n < 30) {
+          band = "Small Sample (Use N >= 50)";
+          cls = "warn";
+          detail = `MAD ${mad.toFixed(4)} · Chi2 ${chi2.toFixed(2)}`;
+        } else if (chi2 > 15.507 || (n >= 200 && mad > 0.015) || dupRatio > 0.20) {
+          band = "Nonconformity Anomaly Flag";
+          cls = "bad";
+          const reasons = [];
+          if (chi2 > 15.507) reasons.push(`Chi2 ${chi2.toFixed(2)} > 15.51`);
+          if (mad > 0.015) reasons.push(`MAD ${mad.toFixed(4)} > 0.015`);
+          if (dupRatio > 0.20) reasons.push(`${dupCount} duplicate amounts`);
+          detail = reasons.join(" · ");
+        } else if ((n >= 200 && mad > 0.012) || chi2 > 13.36) {
+          band = "Marginal Conformity Review";
+          cls = "warn";
+          detail = `MAD ${mad.toFixed(4)} · Chi2 ${chi2.toFixed(2)} (15.51 critical)`;
+        } else if (mad > 0.006) {
+          band = "Acceptable Conformity";
+          cls = "ok";
+          detail = `MAD ${mad.toFixed(4)} · Chi2 ${chi2.toFixed(2)} <= 15.51`;
+        } else {
+          band = "Close Conformity";
+          cls = "ok";
+          detail = `MAD ${mad.toFixed(4)} <= 0.006 · Chi2 ${chi2.toFixed(2)} <= 15.51`;
+        }
 
         const vbox = el("verdict-box");
         vbox.className = "verdict " + cls;
-        vbox.textContent = `${band} (MAD ${mad.toFixed(4)} · Chi2 ${chi2.toFixed(2)} vs 15.51 critical)`;
+        vbox.textContent = `${band} (${detail})`;
 
         el("kpi-box").innerHTML = [
           ["Rows Audited", String(n)],
@@ -205,7 +233,7 @@
 
         el("digit-tbody").innerHTML = rowsHtml.join("");
         const dt = performance.now() - t0;
-        el("audit-meta").textContent = `Audited ${n} rows ($${(totalCents / 100).toLocaleString("en-US", { minimumFractionDigits: 2 })} total) in ${dt.toFixed(2)} ms`;
+        el("audit-meta").textContent = `Audited ${n} rows ($${(totalCents / 100).toLocaleString("en-US", { minimumFractionDigits: 2 })} total) in ${dt.toFixed(2)}\u00A0ms`;
       }
 
       document.querySelectorAll("button[data-sample]").forEach((btn) => {

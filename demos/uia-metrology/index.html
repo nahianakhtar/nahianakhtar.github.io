@@ -29,6 +29,13 @@
     .rcell { border:1px solid var(--rule); border-radius:4px; padding:0.55rem; background:var(--bg); font-family:ui-monospace,monospace; }
     .rcell span { display:block; font-size:0.68rem; color:var(--muted); }
     .rcell strong { font-size:0.9rem; color:var(--cobalt); }
+
+    body { padding-bottom: env(safe-area-inset-bottom, 1.25rem); }
+    @media (max-width: 640px) {
+      main, .wrap, .container { padding-bottom: calc(4.75rem + env(safe-area-inset-bottom, 1.5rem)) !important; }
+      table { display: block; width: 100%; overflow-x: auto; -webkit-overflow-scrolling: touch; }
+      th { white-space: nowrap; }
+    }
   </style>
   <meta property="og:type" content="website" />
   <meta property="og:title" content="Per-Monitor V2 UIA DPI Coordinate Metrology Bench | Nahian Akhtar" />

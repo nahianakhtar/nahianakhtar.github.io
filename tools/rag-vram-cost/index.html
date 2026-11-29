@@ -22,7 +22,7 @@
     :root { --bg:#FAF8F4; --surface:#FFFFFF; --ink:#111315; --muted:#4B5563; --accent:#1B4332; --warn:#B45309; --bad:#B91C1C; --rule:rgba(17,19,21,0.14); }
     * { box-sizing:border-box; }
     body { margin:0; background:var(--bg); color:var(--ink); font-family:Inter,system-ui,-apple-system,sans-serif; line-height:1.55; overflow-x:clip; }
-    .wrap { max-width:980px; margin:0 auto; padding:1.75rem 1.25rem 3.5rem; }
+    .wrap { max-width:980px; margin:0 auto; padding:1.75rem 1.15rem calc(5.25rem + env(safe-area-inset-bottom, 1.5rem)); }
     .top { display:flex; justify-content:space-between; align-items:flex-end; flex-wrap:wrap; gap:0.85rem; border-bottom:2px solid var(--ink); padding-bottom:0.9rem; margin-bottom:1.5rem; }
     .nav { display:flex; gap:0.45rem; flex-wrap:wrap; }
     .nav a { font-family:ui-monospace,monospace; font-size:0.78rem; padding:0.32rem 0.68rem; border:1px solid var(--rule); border-radius:4px; background:var(--surface); color:var(--ink); text-decoration:none; }
@@ -44,7 +44,8 @@
     .kpi .val { display:block; font-size:1.18rem; font-weight:700; font-family:ui-monospace,monospace; font-variant-numeric:tabular-nums; margin-top:0.15rem; }
     table { width:100%; border-collapse:collapse; font-size:0.86rem; font-variant-numeric:tabular-nums; }
     th, td { text-align:left; padding:0.48rem 0.45rem; border-bottom:1px solid var(--rule); }
-    th { font-family:ui-monospace,monospace; font-size:0.74rem; color:var(--muted); text-transform:uppercase; }
+    th { font-family:ui-monospace,monospace; font-size:0.72rem; color:var(--muted); text-transform:uppercase; white-space:nowrap; }
+    @media (max-width:480px) { th, td { padding:0.42rem 0.3rem; font-size:0.79rem; } th { font-size:0.67rem; } }
     .badge { display:inline-block; font-family:ui-monospace,monospace; font-size:0.74rem; padding:0.16rem 0.45rem; border-radius:3px; font-weight:700; }
     .ok { background:#DCFCE7; color:#14532D; }
     .warn { background:#FEF3C7; color:#92400E; }
@@ -79,7 +80,7 @@
       <section class="panel" aria-label="Model and Workload Inputs">
         <h2>1. Model &amp; Traffic Parameters</h2>
         <div class="presets" role="group" aria-label="Hardware Model Presets">
-          <button type="button" data-preset="qwen8">8B Dense (6 GiB GPU)</button>
+          <button type="button" data-preset="qwen8">8B Dense (8 GiB GPU)</button>
           <button type="button" data-preset="qwen14">14B GQA (12 GiB GPU)</button>
           <button type="button" data-preset="qwen32">32B Reasoning (24 GiB)</button>
           <button type="button" data-preset="llama70">70B Server (48 GiB)</button>
@@ -149,7 +150,7 @@
         <span class="kicker">Open Source Reference Kit</span>
         <strong>Deploy SQLite FTS5 Hybrid RRF + MCP 2025-11-25 on a single node without hosted vector DBs.</strong>
       </div>
-      <a href="https://github.com/sponsors/nahianakhtar" target="_blank" rel="noopener noreferrer">Support on GitHub Sponsors</a>
+      <a href="https://github.com/nahianakhtar/mcp-moe-hybrid-sdk" target="_blank" rel="noopener noreferrer">Inspect MIT Repo</a>
     </aside>
   </main>
 

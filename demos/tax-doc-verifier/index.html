@@ -38,6 +38,13 @@
     tr.total-row td { border-top:3px double var(--ink); border-bottom:3px double var(--ink); font-weight:700; }
     pre { margin:0.6rem 0 0; background:#161A17; color:#F6F5F0; padding:0.75rem; border-radius:3px; font-family:ui-monospace,monospace; font-size:0.74rem; white-space:pre-wrap; word-break:break-word; max-height:240px; overflow-y:auto; }
     .meta { margin-top:0.65rem; font-family:ui-monospace,monospace; font-size:0.73rem; color:var(--muted); }
+
+    body { padding-bottom: env(safe-area-inset-bottom, 1.25rem); }
+    @media (max-width: 640px) {
+      main, .wrap, .container { padding-bottom: calc(4.75rem + env(safe-area-inset-bottom, 1.5rem)) !important; }
+      table { display: block; width: 100%; overflow-x: auto; -webkit-overflow-scrolling: touch; }
+      th { white-space: nowrap; }
+    }
   </style>
   <meta property="og:type" content="website" />
   <meta property="og:title" content="2026 Tax &amp; 1099-NEC Merkle Workpaper Verifier" />

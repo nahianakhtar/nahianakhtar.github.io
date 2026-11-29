@@ -50,6 +50,13 @@
     .meta { margin-top:0.8rem; font-family:ui-monospace,monospace; font-size:0.76rem; color:var(--muted); }
     .support { margin-top:1.5rem; padding:1rem 1.15rem; background:var(--surface); border:1px solid var(--rule); border-left:4px solid var(--accent); border-radius:6px; display:flex; flex-wrap:wrap; gap:0.8rem; align-items:center; justify-content:space-between; }
     .support a { font-family:ui-monospace,monospace; font-size:0.78rem; font-weight:600; color:#FFFFFF; background:var(--accent); text-decoration:none; padding:0.46rem 0.85rem; border-radius:4px; }
+
+    body { padding-bottom: env(safe-area-inset-bottom, 1.25rem); }
+    @media (max-width: 640px) {
+      main, .wrap, .container { padding-bottom: calc(4.75rem + env(safe-area-inset-bottom, 1.5rem)) !important; }
+      table { display: block; width: 100%; overflow-x: auto; -webkit-overflow-scrolling: touch; }
+      th { white-space: nowrap; }
+    }
   </style>
   <meta property="og:type" content="website" />
   <meta property="og:title" content="Freelance Net After Tax &amp; Payment Fee Calculator | Nahian Akhtar" />

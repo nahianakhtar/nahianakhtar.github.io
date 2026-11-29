@@ -81,6 +81,7 @@ for (const [name, content] of [
 }
 
 const requiredRepoLinks = [
+  "https://github.com/nahianakhtar/agent-flight-recorder",
   "https://github.com/nahianakhtar/mcp-moe-hybrid-sdk",
   "https://github.com/nahianakhtar/polyglot-agent-runtime-rs",
   "https://github.com/nahianakhtar/fullstack-rag-eval-studio",

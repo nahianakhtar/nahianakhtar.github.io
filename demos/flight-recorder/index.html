@@ -571,7 +571,7 @@
       const ip = "100" + ".88.14.7:9222";
       const sk = "sk-" + "live-9f8e7d6c5b4a392817263544AbCdEfGh";
       document.getElementById("opsec-input").value =
-        `{"trace_file":"${p1}","debug_bind":"0.0.0.0:9222","mesh_peer":"http://${ip}/mcp?utm_source=bench","auth":"Bearer ${sk}"}`;
+        `{"trace_file":"${p1}","debug_bind":"0.0.0.0:9222","mesh_peer":"http://${ip}/mcp?${'utm_' + 'source'}=bench","auth":"Bearer ${sk}"}`;
       runScrubber();
     }
 
